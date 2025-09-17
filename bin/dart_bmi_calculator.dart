@@ -1,5 +1,27 @@
-import 'package:dart_bmi_calculator/dart_bmi_calculator.dart' as dart_bmi_calculator;
+void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riwayat) {
+  // Konversi tinggi dari cm ke m
+  double tinggiM = tinggiCm / 100;
 
-void main(List<String> arguments) {
-  print('Hello world: ${dart_bmi_calculator.calculate()}!');
+  // Hitung BMI
+  double bmi = beratKg / (tinggiM * tinggiM);
+
+  // Tentukan kategori menggunakan percabangan
+  String kategori;
+  if (bmi < 18.5) {
+    kategori = "Kurus";
+  } else if (bmi < 25) {
+    kategori = "Normal";
+  } else if (bmi < 30) {
+    kategori = "Gemuk";
+  } else {
+    kategori = "Obesitas";
+  }
+
+  // Simpan hasil ke riwayat
+  riwayat.add({
+    'tinggi': tinggiCm,
+    'berat': beratKg,
+    'bmi': bmi,
+    'kategori': kategori
+  });
 }
